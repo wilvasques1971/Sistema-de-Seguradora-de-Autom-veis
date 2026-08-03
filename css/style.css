@@ -1,0 +1,65 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+
+    /* Fundo em degradê */
+    background: linear-gradient(135deg, #dbeefe, #f5f9ff);
+    min-height: 100vh;
+}
+
+/* Título */
+h1, h2{
+    text-align: center;
+    color: #1b365d;
+    font-weight: bold;
+}
+
+/* Logo */
+.logo{
+    width: 220px;
+    margin-top: 30px;
+}
+
+/* Cards */
+.card{
+    border: none;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.15);
+}
+
+/* Ícones */
+.icone{
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+/* Botões */
+.btn{
+    border-radius: 30px;
+    padding: 10px 30px;
+    font-weight: bold;
+}
+
+/* Rodapé */
+footer{
+    margin-top: 50px;
+    color: #666;
+    text-align: center;
+}
+
+/* Imagem do carro */
+.carro{
+    max-width: 100%;
+    height: auto;
+}
+
+/* Espaçamento */
+.topo{
+    padding: 40px 0;
+}

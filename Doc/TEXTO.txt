@@ -1,0 +1,5 @@
+UMa companhia de seguros de automóveis com conjunto de clientes. onde cada um possui um certo nr de automóveis. 
+os dados do cliente sao código, nome, rg, cpf, endereço e telefone. do carro deve-se armazenar a placa, código renavan, fabricante, modelo e ano. Associado a cada automóvel há um histórico de ocorrências  deve ter um nr único, data, local, e descrição.
+
+111.222.333/98
+ 

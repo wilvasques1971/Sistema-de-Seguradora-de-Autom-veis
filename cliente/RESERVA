@@ -1,0 +1,6 @@
+
+            echo "CODIGO  = ".$row_cliente['COD']."<BR>";
+            echo "NOME = ".$row_cliente['NOME']."<BR>";
+            echo "RG  = ".$row_cliente['RG']."<BR>";
+            echo "CPF = ".$row_cliente['CPF']."<BR>";
+            echo "TELEFONE  = ".$row_cliente['TELEFONE']."<BR>";

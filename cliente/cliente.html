@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tela Cliente - Seguradora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        :root{
+            --azul-marinho:#132743;
+            --azul-aco:#2C4A6E;
+            --cinza-chapa:#5B6B7C;
+            --pergaminho:#F5F2EC;
+            --selo-ambar:#C08A2E;
+            --verde-sinal:#2F6F52;
+            --vermelho-alerta:#A6403A;
+        }
+
+        *{box-sizing:border-box;}
+
+        body{
+            background-color:var(--pergaminho);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(19,39,67,0.05) 0, transparent 45%),
+                radial-gradient(circle at 92% 92%, rgba(192,138,46,0.07) 0, transparent 40%);
+            font-family:'Inter', sans-serif;
+            color:var(--azul-marinho);
+            min-height:100vh;
+        }
+
+        .marca-agua{
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            background-image:
+                repeating-linear-gradient(135deg, rgba(19,39,67,0.02) 0 2px, transparent 2px 34px);
+            z-index:0;
+        }
+
+        .faixa-topo{
+            background:linear-gradient(90deg, var(--azul-marinho), var(--azul-aco));
+            color:#fff;
+            padding:.55rem 0;
+            font-size:.78rem;
+            letter-spacing:.14em;
+            text-transform:uppercase;
+            text-align:center;
+            position:relative;
+            z-index:1;
+        }
+
+        .cabecalho{
+            position:relative;
+            z-index:1;
+            padding:2.75rem 1rem 1rem;
+            text-align:center;
+        }
+
+        .selo{
+            width:70px;
+            height:70px;
+            border-radius:50%;
+            background:radial-gradient(circle at 35% 30%, #fff, var(--pergaminho) 60%);
+            border:3px solid var(--selo-ambar);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:0 auto 1rem;
+            box-shadow:0 6px 16px rgba(19,39,67,.15);
+        }
+
+        .selo i{
+            font-size:1.8rem;
+            color:var(--azul-marinho);
+        }
+
+        .imagem-recepcao{
+            border-radius:10px;
+            border:1px solid rgba(19,39,67,.12);
+            box-shadow:0 14px 30px -12px rgba(19,39,67,.35);
+            max-width:320px;
+            width:100%;
+        }
+
+        .lema-cartao{
+            max-width:640px;
+            margin:1.75rem auto 2.25rem;
+            background:#fff;
+            border-radius:12px;
+            border:1px solid rgba(19,39,67,.08);
+            box-shadow:0 12px 26px -16px rgba(19,39,67,.28);
+            padding:1.1rem 1.5rem;
+        }
+
+        .lema-cartao .rotulo-eyebrow{
+            font-size:.7rem;
+            letter-spacing:.14em;
+            text-transform:uppercase;
+            color:var(--selo-ambar);
+            font-weight:600;
+            margin-bottom:.35rem;
+        }
+
+        .lema-cartao p{
+            font-family:'Fraunces', serif;
+            font-weight:600;
+            font-size:1.05rem;
+            color:var(--azul-marinho);
+            margin-bottom:0;
+        }
+
+        .painel-modulo{
+            background:#fff;
+            border-radius:14px;
+            border:1px solid rgba(19,39,67,.08);
+            box-shadow:0 18px 40px -20px rgba(19,39,67,.28);
+            padding:1.85rem 1.25rem;
+            height:100%;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            text-align:center;
+        }
+
+        .painel-icone{
+            width:48px;
+            height:48px;
+            border-radius:11px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-bottom:.9rem;
+            font-size:1.3rem;
+        }
+
+        .icone-incluir{
+            background:rgba(44,74,110,.1);
+            color:var(--azul-aco);
+        }
+
+        .icone-buscar{
+            background:rgba(47,111,82,.1);
+            color:var(--verde-sinal);
+        }
+
+        .icone-deletar{
+            background:rgba(166,64,58,.1);
+            color:var(--vermelho-alerta);
+        }
+
+        .icone-atualizar{
+            background:rgba(44,74,110,.1);
+            color:var(--azul-aco);
+        }
+
+        .painel-modulo h2{
+            font-family:'Fraunces', serif;
+            font-size:1.05rem;
+            font-weight:600;
+            margin-bottom:.35rem;
+        }
+
+        .painel-modulo p.descricao{
+            color:var(--cinza-chapa);
+            font-size:.82rem;
+            margin-bottom:1.25rem;
+        }
+
+        .btn-selo{
+            margin-top:auto;
+            border:none;
+            border-radius:8px;
+            padding:.6rem 1.2rem;
+            font-weight:600;
+            font-size:.82rem;
+            letter-spacing:.05em;
+            text-decoration:none;
+            transition:filter .15s ease, transform .15s ease;
+            width:100%;
+        }
+
+        .btn-selo:hover{
+            filter:brightness(1.08);
+            transform:translateY(-1px);
+        }
+
+        .btn-incluir{
+            background:var(--azul-aco);
+            color:#fff;
+        }
+
+        .btn-buscar{
+            background:var(--verde-sinal);
+            color:#fff;
+        }
+
+        .btn-deletar{
+            background:var(--vermelho-alerta);
+            color:#fff;
+        }
+
+        .btn-atualizar{
+            background:var(--azul-aco);
+            color:#fff;
+        }
+
+        .botao-voltar{
+            position:relative;
+            z-index:1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:14vh;
+        }
+
+        .link-voltar{
+            display:inline-flex;
+            align-items:center;
+            gap:.5rem;
+            background:#fff;
+            border:1px solid rgba(19,39,67,.12);
+            border-radius:8px;
+            padding:.5rem 1rem;
+            font-size:.85rem;
+            font-weight:600;
+            color:var(--azul-marinho);
+            text-decoration:none;
+            box-shadow:0 8px 18px -12px rgba(19,39,67,.3);
+            transition:transform .15s ease, filter .15s ease;
+        }
+
+        .link-voltar:hover{
+            transform:translateY(-1px);
+            color:var(--azul-marinho);
+            filter:brightness(1.03);
+        }
+
+        .link-voltar img{
+            width:18px;
+            height:18px;
+        }
+    </style>
+</head>
+  <body>
+
+    <div class="marca-agua"></div>
+
+    <div class="faixa-topo">Sistema de Gestão &middot; Seguradora de Automóveis</div>
+
+    <div class="cabecalho container">
+        <div class="selo"><i class="bi bi-person-vcard"></i></div>
+        <img src="../img/recepsenac.jpeg" alt="" class="imagem-recepcao">
+
+        <div class="lema-cartao">
+            <div class="rotulo-eyebrow">Módulo Cliente</div>
+            <p>SEGURADORA - SENAC PARA TODOS<br>
+            ACIDENTES NÃO ACONTECE POR ACASO, MAS POR DESCASO!!!</p>
+        </div>
+    </div>
+
+    <div class="container pb-4">
+        <div class="row justify-content-center g-4">
+
+            <div class="col-6 col-md-3">
+                <div class="painel-modulo">
+                    <div class="painel-icone icone-incluir"><i class="bi bi-person-plus"></i></div>
+                    <h2>Incluir</h2>
+                    <p class="descricao">Cadastrar um novo cliente.</p>
+                    <a href="../cliente/cli_cad.php" class="btn-selo btn-incluir">INCLUIR</a>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="painel-modulo">
+                    <div class="painel-icone icone-buscar"><i class="bi bi-search"></i></div>
+                    <h2>Buscar</h2>
+                    <p class="descricao">Consultar clientes cadastrados.</p>
+                    <a href="../cliente/cli_cons1.php" class="btn-selo btn-buscar">BUSCAR</a>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="painel-modulo">
+                    <div class="painel-icone icone-deletar"><i class="bi bi-trash3"></i></div>
+                    <h2>Deletar</h2>
+                    <p class="descricao">Remover um cliente da base.</p>
+                    <a href="../cliente/cli_del.php" class="btn-selo btn-deletar">DELETAR</a>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="painel-modulo">
+                    <div class="painel-icone icone-atualizar"><i class="bi bi-arrow-repeat"></i></div>
+                    <h2>Atualizar</h2>
+                    <p class="descricao">Editar dados de um cliente.</p>
+                    <a href="../cliente/cli_alt_cons.php" class="btn-selo btn-atualizar">ATUALIZAR</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="botao-voltar">
+        <a href="../index.html" class="link-voltar">
+            <img src="../img/voltar.png" alt="Voltar">
+            Voltar
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+  
